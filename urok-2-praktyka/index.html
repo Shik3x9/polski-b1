@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>02 · Praca w kawiarni</title>
+<style>body{margin:4% auto;max-width:760px;padding:0 5%;font:18px/1.6 system-ui;color:#183852;background:#fffdf6}h2{border-top:1px solid #bfd2d9;padding-top:16px}article{padding:10px 0}input,button{font:inherit;border:1px solid #91adae;border-radius:6px;padding:5px;width:175px}button{background:#154759;color:white;cursor:pointer;margin:12px 0}small{color:#8e3024}aside{background:#e5efeb;padding:18px;border-radius:8px}summary{cursor:pointer}label{display:block}input[type=checkbox]{width:auto}</style>
+<style>
+  .site { font: 600 17px/24px "Segoe UI", Arial, sans-serif; background: #1d3557; color: #fff; padding: 12px 20px; }
+  .site a { color: #ffe08a; margin-right: 18px; }
+  @media (max-width: 1320px) { .page { width: auto !important; box-sizing: border-box; } }
+  @media (max-width: 900px) {
+    .page { width: auto !important; box-sizing: border-box; padding: 32px 14px 64px !important; background-image: none !important; font-size: 18px !important; }
+    h1 { font-size: 30px !important; line-height: 38px !important; } h2 { font-size: 24px !important; line-height: 32px !important; }
+    table { font-size: 16px !important; display: block; overflow-x: auto; } .words td { width: auto !important; min-width: 90px; }
+    .pic { width: 100% !important; height: auto !important; aspect-ratio: 3 / 2; }
+    .dict input { width: 100% !important; margin-bottom: 8px; } .dict button { height: auto !important; min-height: 36px; margin-bottom: 6px !important; }
+    .key { columns: 1 !important; }
+  }
+</style><div class="site"><a href="../">Все занятия</a><a href="../urok-2/">Конспект урока 2</a><a href="https://youtu.be/8I9FDFQYBho">Ролик</a></div><h1>02 · Praca w kawiarni</h1>
+<aside>Сначала посмотри видео до упражнения 1. Запиши ответы в тетрадь или введи их ниже. Страница работает без интернета. Перед закрытием перенеси результаты в тетрадь.</aside>
+<h2>01　Kim? Czym? Z kim?</h2>
+<div id="quiz"></div><button id="check">Проверить</button> <strong id="score"></strong>
+<details><summary>Почему такие окончания?</summary>
+<p>Barista, kierowca и kolega обозначают мужчин, но в творительном единственного числа конечное -a меняется на -ą. Род виден по прилагательному — z nowym kolegą, z nową koleżanką.</p>
+<p>Сравни три разные задачи. <b>Pracuję przy kasie</b> — работаю за кассой. <b>Obsługuję kasę i terminal</b> — пользуюсь кассой и терминалом на работе. <b>Umiem pracować z kasą i terminalem</b> — умею работать с этим оборудованием.</p>
+<p>Ze sobą запомни целиком. В быстрой польской речи носовая ą может звучать непривычно, но на письме здесь нужна одна буква.</p></details>
+<h2>02　Czytanie · 3 балла отдельно</h2>
+<aside lang="pl">Pilnie szukamy osoby do pracy w kawiarni. Do końca marca lokal jest czynny tylko od poniedziałku do piątku. Od kwietnia zapraszamy również w soboty. Doświadczenie w obsłudze kasy będzie dodatkowym atutem. Wymagamy podstawowej znajomości języka polskiego. Przez pierwsze dwa dni nowa osoba pracuje z kierownikiem zmiany.</aside>
+<p>Отметь P или F. Подчеркни слова, на которых основан ответ.</p>
+<ol lang="pl"><li>W marcu można tu wypić kawę w sobotę.</li><li>Osoba bez doświadczenia w obsłudze kasy też może się zgłosić.</li><li>Nowy pracownik od pierwszego dnia pracuje sam.</li></ol>
+<details><summary>Сверить ответы</summary>1. F — с апреля. 2. P — atut означает преимущество, обязательное требование обозначено словом wymagamy. 3. F — первые два дня вместе с руководителем смены.</details>
+<h2>03　Домашняя работа</h2>
+<label><input type=checkbox> 10 предложений о себе с творительным падежом. Используй профессию, транспорт, интересы и людей, с которыми проводишь время.</label>
+<label><input type=checkbox> Письмо другу о новой работе, около 120 слов за 30 минут. Расскажи, где и с кем работаешь, как добираешься, что нравится и что не нравится. Добавь один конкретный случай. Посчитай слова.</label>
+<label><input type=checkbox> Голосовое на 1–2 минуты без чтения. <b lang="pl">Proszę opowiedzieć o swojej ostatniej pracy. Kim pan był? Z kim pan pracował? Co się panu podobało, a co nie?</b></label>
+
+
+<script>
+const rows=['Jestem _ . (barista)','Pracuję z _ i _ . (kasa, terminal)','Weź _ ciepłe ubranie. (ze + siebie)','Rozmawiam z _ . (nowy kolega)','Jadę do pracy _ . (autobus)','Interesuję się _ . (polska historia)','Mój brat jest _ . (kierowca)','Spotykam się z _ . (koledzy)']
+const keys=['baristą','kasą','terminalem','ze sobą','nowym kolegą','autobusem','polską historią','kierowcą','kolegami']
+let j=0
+document.getElementById('quiz').innerHTML=rows.map((r,i)=>'<article lang="pl">'+(i+1)+'. '+r.replaceAll('_',()=>'<input aria-label="Forma '+(++j)+'" spellcheck="false"><small></small>')+'</article>').join('')
+document.getElementById('check').onclick=()=>{let n=0;document.querySelectorAll('article input').forEach((el,i)=>{let ok=el.value.trim().toLowerCase().normalize()===keys[i];n+=Number(ok);el.style.background=ok?'#d8f6df':'#ffe6d9';el.nextElementSibling.textContent=ok?' ✓':' → '+keys[i]});document.getElementById('score').textContent=n+' / 9'}
+</script></html>
