@@ -1,10 +1,17 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>02 · Praca w kawiarni</title>
 <style>body{margin:4% auto;max-width:760px;padding:0 5%;font:18px/1.6 system-ui;color:#183852;background:#fffdf6}h2{border-top:1px solid #bfd2d9;padding-top:16px}article{padding:10px 0}input,button{font:inherit;border:1px solid #91adae;border-radius:6px;padding:5px;width:175px}button{background:#154759;color:white;cursor:pointer;margin:12px 0}small{color:#8e3024}aside{background:#e5efeb;padding:18px;border-radius:8px}summary{cursor:pointer}label{display:block}input[type=checkbox]{width:auto}</style>
 <style>
-  html { scroll-padding-top: 64px; }
-  .site { font: 600 17px/24px "Segoe UI", Arial, sans-serif; background: #1d3557; color: #fff; padding: 12px 20px; position: sticky; top: 0; z-index: 50; }
-  .site b { color: #fff; margin-right: 10px; }
-  .site a { color: #ffe08a; margin-right: 18px; }
+  html { scroll-padding-top: 72px; }
+  .site { font: 600 17px/24px "Segoe UI", Arial, sans-serif; position: sticky; top: 0; z-index: 50; background: #fff; color: #1d3557; border-bottom: 1px solid #cfd8e3;
+    display: flex; gap: 8px; align-items: center; padding: 8px 16px; transition: transform .2s; }
+  .site.hide { transform: translateY(-100%); }
+  .site a, .site summary { color: #1d3557; text-decoration: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  .site a:hover, .site summary:hover { background: #e8eef6; }
+  .site details { position: relative; min-width: 0; flex: 1; } .site summary { list-style: none; overflow: hidden; text-overflow: ellipsis; background: #e8eef6; max-width: 560px; }
+  .site summary::-webkit-details-marker { display: none; } .site summary::before { content: "\2630\00a0\00a0"; }
+  .site .menu { position: absolute; left: 0; top: 48px; background: #fff; border: 1px solid #cfd8e3; border-radius: 10px; box-shadow: 0 8px 24px rgba(20, 40, 70, .18); padding: 8px; width: max-content; max-width: 88vw; max-height: 75vh; overflow: auto; }
+  .site .menu a { display: block; white-space: normal; } .site .menu a.now { background: #1d3557; color: #fff; }
+  @media (max-width: 700px) { .site .menu { position: fixed; left: 8px; right: 8px; top: 57px; width: auto; max-width: none; } }
   @media (max-width: 1320px) { .page { width: auto !important; box-sizing: border-box; } }
   @media (max-width: 900px) {
     .page { width: auto !important; box-sizing: border-box; padding: 32px 14px 64px !important; background-image: none !important; font-size: 18px !important; }
@@ -14,7 +21,20 @@
     .dict input { width: 100% !important; margin-bottom: 8px; } .dict button { height: auto !important; min-height: 36px; margin-bottom: 6px !important; }
     .key { columns: 1 !important; }
   }
-</style><div class="site"><a href="../">Все занятия</a><a href="../urok-2/">Конспект урока 2</a><a href="https://youtu.be/8I9FDFQYBho">Ролик</a></div><h1>02 · Praca w kawiarni</h1>
+</style><div class="site"><a href="../">← Все уроки</a><a href="../urok-2/">Конспект урока 2</a><a href="https://youtu.be/8I9FDFQYBho">Ролик</a></div><script>addEventListener('DOMContentLoaded', () => {
+  const bar = document.querySelector('.site'), menu = bar.querySelector('details'); let y = scrollY;
+  const heads = [...document.querySelectorAll('h2.lesson[id]')], links = [...bar.querySelectorAll('.menu a')], title = bar.querySelector('summary span');
+  const tick = () => {
+    const d = scrollY - y;
+    if (Math.abs(d) > 6) { bar.classList.toggle('hide', d > 0 && scrollY > 120 && !(menu && menu.open)); y = scrollY; }
+    if (!menu) return;
+    const h = heads.filter(e => e.getBoundingClientRect().top < 160).pop(), a = links.find(x => h && x.hash === '#' + h.id);
+    links.forEach(x => x.classList.toggle('now', x === a)); title.textContent = a ? a.textContent : 'Выбрать занятие';
+    if (a) try { localStorage.setItem('last', JSON.stringify([location.pathname + a.hash, document.querySelector('h1').textContent.split('.')[0] + ', ' + a.textContent])); } catch (e) {}
+  };
+  addEventListener('scroll', tick, { passive: true }); addEventListener('load', tick); tick();
+  if (menu) { links.forEach(a => a.addEventListener('click', () => { menu.open = false; })); document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; }); }
+});</script><h1>02 · Praca w kawiarni</h1>
 <aside>Сначала посмотри видео до упражнения 1. Запиши ответы в тетрадь или введи их ниже. Страница работает без интернета. Перед закрытием перенеси результаты в тетрадь.</aside>
 <h2>01　Kim? Czym? Z kim?</h2>
 <div id="quiz"></div><button id="check">Проверить</button> <strong id="score"></strong>
