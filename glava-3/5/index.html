@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Занятие 5: прилагательное и «мой, твой»</title>
+<style>
+  html { scroll-behavior: smooth; } h2.lesson { scroll-margin-top: 12px; }
+  :root { --cell: 32px; }
+  @page { size: 794px 1120px; margin: 32px 0; } /* высота страницы без полей = 33 клетки, поэтому после разрыва строки не съезжают с сетки */
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: #e9e6df; font-family: "Segoe UI Variable Text", "Segoe UI", Arial, sans-serif; font-weight: 600; color: #15151c; }
+  .page {
+    width: 1120px; margin: 0 auto; padding: var(--cell) calc(var(--cell) * 2) calc(var(--cell) * 3) calc(var(--cell) * 4);
+    background-color: #fbfbf8;
+    background-image: linear-gradient(#cfe0ee 1px, transparent 1px), linear-gradient(90deg, #cfe0ee 1px, transparent 1px),
+                      linear-gradient(90deg, transparent calc(var(--cell) * 3 - 2px), #e05050 calc(var(--cell) * 3 - 2px), #e05050 calc(var(--cell) * 3 + 1px), transparent calc(var(--cell) * 3 + 1px));
+    background-size: var(--cell) var(--cell), var(--cell) var(--cell), 100% 100%;
+    background-position: 0 25px, 0 0, 0 0; /* горизонтальные линии на 25 px внутри строки = базовая линия текста: буквы стоят на линии */
+    font-size: 21px; line-height: var(--cell);
+  }
+  h1 { color: #1d3557; font-size: 44px; font-weight: 800; line-height: calc(var(--cell) * 2); margin: 0; position: relative; top: 7px; }
+  h2 { color: #1d3557; font-size: 30px; font-weight: 800; line-height: calc(var(--cell) * 2); margin: var(--cell) 0 0; position: relative; top: 13px; }
+  h3 { color: #1d3557; font-size: 23px; font-weight: 800; line-height: var(--cell); margin: var(--cell) 0 0; }
+  p { margin: 0 0 var(--cell); }
+  .sub { color: #555; margin-bottom: var(--cell); }
+  .pl { color: #a8141f; font-weight: 700; }
+  b { font-weight: 800; }
+  .ok { color: #116b30; font-weight: 700; }
+  .bad { color: #8a8a8a; text-decoration: line-through; }
+  .talk { color: #17426b; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 var(--cell); font-size: 20px; }
+  tr:nth-child(even) td { background: rgba(214, 228, 240, 0.45); }
+  th, td { border: none; border-left: 2px solid #9fbad3; padding: 0 10px; line-height: var(--cell); text-align: left; vertical-align: top; }
+  th { background: rgba(200, 218, 235, 0.75); font-weight: 800; }
+  th, td { position: relative; top: 1px; }
+  td:last-child, th:last-child { border-right: 2px solid #9fbad3; }
+  .box { background: rgba(255, 244, 200, 0.92); border-left: 5px solid #e6b800; padding: 0 16px; margin: 0 0 var(--cell); }
+  .trap { background: rgba(253, 228, 228, 0.92); border-left: 5px solid #d64545; padding: 0 16px; margin: 0 0 var(--cell); }
+  .exam { background: rgba(225, 240, 228, 0.92); border-left: 5px solid #3a9a5a; padding: 0 16px; margin: 0 0 var(--cell); }
+  .lesson { color: #fff; background: #2f6f9f; padding: 0 16px; margin-bottom: var(--cell); }
+  .dict { background: rgba(232, 236, 250, 0.95); border-left: 5px solid #5a6fc0; padding: 0 16px; margin: 0 0 var(--cell); }
+  .dict p { margin: 0; }
+  .dict .item { margin: 0; }
+  .dict button { font: inherit; font-size: 18px; font-weight: 700; height: 32px; line-height: 28px; padding: 0 12px; margin: 0 8px 0 0; border: 2px solid #5a6fc0; border-radius: 6px; background: #fff; color: #2c3e8f; cursor: pointer; vertical-align: top; position: relative; top: 2px; }
+  .dict button.play { width: 44px; padding: 0; }
+  .dict input { font: inherit; font-size: 20px; height: 32px; line-height: 28px; width: 640px; padding: 0 8px; border: 2px solid #9aa6d6; border-radius: 6px; vertical-align: top; box-sizing: border-box; background: #fff; }
+  .dict .res { min-height: 0; }
+  .dict .good { color: #1f7a3a; } .dict .bad2 { color: #b3261e; }
+  .box p, .trap p, .exam p { margin: 0; }
+  ol, ul { margin: 0 0 var(--cell); padding-left: 34px; }
+  li { margin: 0; }
+  .key { columns: 2; }
+  @media print { body { background: none; } .page { width: auto; padding: 0 var(--cell) 0 calc(var(--cell) * 4); font-size: 18px; } table { font-size: 17px; } h1 { font-size: 38px; } h2 { font-size: 26px; } h3 { font-size: 21px; } .pb { page-break-before: always; } tr, .box p, .trap p, .exam p { page-break-inside: avoid; } h2, h3 { page-break-after: avoid; } }
+  .pic { width: 912px; height: 608px; margin: 0 0 var(--cell); background-size: cover; background-position: center; border-radius: 6px; }
+  .dict button.opt.yes { background: #d8f0dd; border-color: #1f7a3a; color: #1f7a3a; } .dict button.opt.no { background: #fbdcd9; border-color: #b3261e; color: #b3261e; }
+  .words td:nth-child(1) { width: 250px; } .words td:nth-child(2) { width: 300px; }
+  .reveal table { margin: 0; }
+  .reveal { display: none; } .reveal.on { display: block; }
+</style>
+<style id="pics"></style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html { scroll-padding-top: 72px; }
+  .site { font: 600 17px/24px "Segoe UI", Arial, sans-serif; position: sticky; top: 0; z-index: 50; background: #fff; color: #1d3557; border-bottom: 1px solid #cfd8e3;
+    display: flex; gap: 8px; align-items: center; padding: 8px 16px; transition: transform .2s; }
+  .site.hide { transform: translateY(-100%); }
+  .site a, .site summary { color: #1d3557; text-decoration: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  .site a:hover, .site summary:hover { background: #e8eef6; }
+  .site details { position: relative; min-width: 0; flex: 1; } .site summary { list-style: none; overflow: hidden; text-overflow: ellipsis; background: #e8eef6; max-width: 560px; }
+  .site summary::-webkit-details-marker { display: none; } .site summary::before { content: "\2630\00a0\00a0"; }
+  .site .menu { position: absolute; left: 0; top: 48px; background: #fff; border: 1px solid #cfd8e3; border-radius: 10px; box-shadow: 0 8px 24px rgba(20, 40, 70, .18); padding: 8px; width: max-content; max-width: 88vw; max-height: 75vh; overflow: auto; }
+  .site .menu a { display: block; white-space: normal; } .site .menu a.now { background: #1d3557; color: #fff; }
+  @media (max-width: 700px) { .site .menu { position: fixed; left: 8px; right: 8px; top: 57px; width: auto; max-width: none; } }
+  @media (max-width: 1320px) { .page { width: auto !important; box-sizing: border-box; } }
+  @media (max-width: 900px) {
+    .words td { width: auto !important; min-width: 90px; }
+    .pic { width: 100% !important; height: auto !important; aspect-ratio: 3 / 2; }
+    .dict input { width: 100% !important; margin-bottom: 8px; } .dict button { height: auto !important; min-height: 36px; margin-bottom: 6px !important; }
+    .key { columns: 1 !important; }
+  }
+</style><style>
+
+:root { --e: 7px; }
+.box, .trap, .exam, .dict { padding: var(--e) 20px calc(var(--cell) - var(--e)); margin: calc(-1 * var(--e)) 0 calc(var(--cell) + var(--e)); border-left-width: 6px; border-radius: 4px; }
+.box { background: rgba(255, 240, 180, .62); } .trap { background: rgba(252, 214, 214, .62); } .exam { background: rgba(200, 232, 208, .6); } .dict { background: rgba(214, 222, 250, .62); }
+h2:not(.lesson) + .box, h2:not(.lesson) + .exam, h2:not(.lesson) + .trap, h2:not(.lesson) + .dict, h2:not(.lesson) + table,
+h3 + .box, h3 + .exam, h3 + .trap, h3 + .dict, h3 + table { margin-top: calc(var(--cell) - var(--e)); }
+.lesson { border-radius: 6px; }
+
+.exam + .dict.sample { margin-top: calc(-1 * (var(--cell) + var(--e))); background: rgba(176, 218, 187, .6); border-left-color: #3a9a5a; }
+
+table { border-collapse: separate; border-spacing: 0; background: rgba(255, 255, 255, .72); box-shadow: 0 0 0 2px #7d9cbf; border-radius: 6px; margin: calc(-1 * var(--e)) 0 calc(var(--cell) + var(--e)); }
+tr:nth-child(even) td { background: none; }
+th, td, td:last-child, th:last-child { top: 0; border: 0; border-left: 1px solid #b9cadc; padding: 0 14px; }
+th:first-child, td:first-child { border-left: 0; }
+th { background: #d0dff0; color: #1d3557; }
+tr + tr td { box-shadow: inset 0 2px 0 #93aeca; }       
+td:first-child, tr:nth-child(even) td:first-child { background: rgba(222, 233, 245, .6); }
+.wide { margin: calc(-1 * var(--e)) 0 calc(var(--cell) + var(--e)); } .wide table { margin: 0; } .nb { white-space: nowrap; }
+.reveal table, .box table, .exam table { margin: 0; background: rgba(255, 255, 255, .85); }
+.reveal ol { margin: 0; padding-left: 34px; } .reveal ol li::marker { font-weight: 700; }
+.pic { border-radius: 8px; margin-bottom: calc(var(--cell) + var(--fit, 0px)); }
+
+.dict { padding-bottom: calc(var(--cell) - var(--e) + var(--fit, 0px)); }
+.dict .item, .dict .quiz > div { margin-bottom: 14px; } .dict .partA, .dict .partB, .dict .quiz { margin-top: 10px; }
+.dict .reveal.on { margin-top: 14px; } .dict button:hover { background: #e3e9fb; }
+
+.steps { display: flex; gap: 14px; justify-content: space-between; flex-wrap: wrap; margin-top: var(--cell); }
+.steps a { flex: 1 1 240px; padding: 14px 18px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 2px #7d9cbf; color: #1d3557; text-decoration: none; font-weight: 700; line-height: 26px; }
+.steps a:hover { background: #e8eef6; } .steps a.next { background: #1d3557; color: #fff; text-align: right; } .steps small { display: block; font-weight: 600; opacity: .75; }
+ul.toc { list-style: none; padding: 0; } .toc a { display: block; color: #1d3557; font-weight: 700; text-decoration: none; } .toc a:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {  
+  :root { --cell: 28px; --e: 6px; }
+  .page { width: auto !important; box-sizing: border-box; padding: 28px 12px 56px 22px !important; font-size: 18px !important; line-height: 28px;
+    background-image: linear-gradient(#cfe0ee 1px, transparent 1px), linear-gradient(90deg, #cfe0ee 1px, transparent 1px),
+      linear-gradient(90deg, transparent 10px, #e05050 10px, #e05050 12px, transparent 12px) !important;
+    background-size: 28px 28px, 28px 28px, 100% 100% !important; background-position: 0 22px, 0 0, 0 0 !important; }
+  h1, h2, h3 { top: 0 !important; line-height: 28px !important; } h1 { font-size: 27px !important; margin-bottom: 0; } h2 { font-size: 22px !important; } h3 { font-size: 20px; }
+  h2.lesson { padding: 14px !important; margin: 0 0 28px !important; font-size: 21px !important; }
+  .box, .trap, .exam, .dict { padding-left: 12px; padding-right: 10px; }
+  table { display: table !important; width: 100%; font-size: 16px !important; } th, td { line-height: 28px; padding: 0 7px !important; overflow-wrap: break-word; }
+  
+  table.words, .words tbody { display: block !important; } .words tr { display: grid; grid-template-columns: 1fr 1fr; } .words tr:first-child { display: none; }
+  .words td { width: auto !important; min-width: 0 !important; } .words td:nth-child(3) { grid-column: 1 / -1; border-left: 0; box-shadow: none !important; }
+  .wide { overflow-x: auto; padding: 0 2px; margin-left: -2px; margin-right: -2px; } .wide table { min-width: 540px; }
+}
+@media (max-width: 380px) { th, td { overflow-wrap: anywhere; padding: 0 5px !important; } }
+</style>
+
+<style></style></head>
+<body><script>window.PLACE = "Глава 3, Занятие 5: прилагательное и «мой, твой»"</script><div class="site"><a href="../../">← Все уроки</a><details><summary><span>Занятие 5: прилагательное и «мой, твой»</span></summary><div class="menu"><a href="../1/">Занятие 1: предлоги и «он, она, оно»</a><a href="../2/">Занятие 2: окончание -e и замена согласной</a><a href="../3/">Занятие 3: окончание -u после k, g, ch</a><a href="../4/">Занятие 4: слова на -ca, -nia, -ja</a><a href="../5/" class=now>Занятие 5: прилагательное и «мой, твой»</a><a href="../6/">Занятие 6: где русский и польский расходятся, 4 шага</a><a href="../7/">Занятия 7-8: контрольная по главе</a></div></details></div><script>addEventListener('DOMContentLoaded', () => {
+  const bar = document.querySelector('.site'), menu = bar.querySelector('details'); let y = scrollY;
+  addEventListener('scroll', () => { const d = scrollY - y;
+    if (Math.abs(d) > 6) { bar.classList.toggle('hide', d > 0 && scrollY > 120 && !(menu && menu.open)); y = scrollY; } }, { passive: true });
+  if (menu) document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
+  if (window.PLACE) try { localStorage.setItem('last', JSON.stringify([location.pathname, PLACE])); } catch (e) {}
+  // высота карточек и картинок кратна клетке, чтобы края лежали на линиях
+  const cell = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cell')) || 32;
+  const fit = e => { const c = cell(), was = parseFloat(e.style.getPropertyValue('--fit')) || 0, own = e.classList.contains('dict') ? was : 0;
+    const need = Math.round((c - (e.offsetHeight - own) % c) % c * 100) / 100; if (Math.abs(need - was) > .3) e.style.setProperty('--fit', need + 'px'); };
+  const ro = new ResizeObserver(l => l.forEach(x => fit(x.target))); document.querySelectorAll('.dict, .pic').forEach(e => ro.observe(e));
+});</script><div class="page"><h2 class="lesson" id="zanyatie-5">Занятие 5: прилагательное и «мой, твой»</h2>
+<h2 data-s="h5">5. Прилагательное и «мой, твой» перед словом</h2>
+<p class="talk" data-s="awhy">Зачем это. В жизни ты редко говоришь просто «w sklepie». Чаще «в большом магазине», «на новой работе», «в моём городе». Прилагательное тоже меняется, но проще существительного: никаких таблиц, одно окончание на род.</p>
+<table>
+<tr><th>Слово перед существительным</th><th>Окончание</th><th>Примеры</th></tr>
+<tr data-s="adj1"><td>он, оно</td><td class="pl"><span class="nb">-ym</span> / <span class="nb">-im</span></td><td><span class="pl">w nowym domu, w polskim sklepie, w moim mieście</span></td></tr>
+<tr data-s="adj2"><td>она</td><td class="pl"><span class="nb">-ej</span></td><td><span class="pl">w nowej pracy, w polskiej szkole, w mojej kuchni</span></td></tr>
+<tr data-s="pl1"><td>существительное, мн. число</td><td class="pl"><span class="nb">-ach</span></td><td><span class="pl">w sklepach, o dzieciach, w miastach</span></td></tr>
+<tr data-s="pl2"><td>прилагательное, мн. число</td><td class="pl"><span class="nb">-ych</span> / <span class="nb">-ich</span></td><td><span class="pl">w nowych sklepach, o moich znajomych</span></td></tr>
+<tr data-s="pron"><td>о ком? (местоимения)</td><td colspan="2"><span class="pl">o mnie, o tobie, o nim, o niej, o nas, o nich</span></td></tr>
+</table>
+<p class="talk" data-s="ahow">Как пользоваться: сначала поставь существительное (разделы 2-4), потом прилагательное по роду. Он или оно → <span class="nb">-ym</span>, она → <span class="nb">-ej</span>. После k и g пишется <span class="nb">-im</span> / <span class="nb">-ich</span>: <span class="pl">polski → w polskim</span>. Множественное число вообще без исключений: <span class="nb">-ach</span> у слова, <span class="nb">-ych</span> у прилагательного.</p>
+<div class="exam" data-s="do5"><p><b>Сделай сам (всю фразу целиком):</b></p><ol style="margin:0"><li>w ________ (duży sklep)</li><li>w ________ (nowa praca)</li><li>w ________ (moje miasto)</li><li>o ________ (moja rodzina)</li><li>w ________ (polskie szkoły)</li></ol></div>
+<div class="dict sample"><p><button class="show">Показать ответы</button></p><div class="reveal"><ol><li>w dużym sklepie</li><li>w nowej pracy</li><li>w moim mieście</li><li>o mojej rodzinie</li><li>w polskich szkołach</li></ol></div></div>
+<div class="steps"><a href="../4/"><small>← Назад</small>Занятие 4: слова на -ca, -nia, -ja</a><a class="next" href="../6/"><small>Дальше →</small>Занятие 6: где русский и польский расходятся, 4 шага</a></div></div><script id="dict-data">window.DICT = {};</script>
+<script id="quiz-data">window.QUIZ = {"q1": [["Dzwonię ___ sprawie ogłoszenia.", ["w", "na", "po"]], ["___ pracy idę na siłownię. (после)", ["Po", "O", "Przy"]], ["Obraz wisi ___ ścianie.", ["na", "w", "o"]], ["Rozmawiamy ___ wakacjach.", ["o", "w", "przy"]], ["Mieszkam ___ drugim piętrze.", ["na", "w", "po"]], ["Siedzimy ___ stole. (за столом)", ["przy", "po", "w"]], ["Я иду в магазин. Idę ...", ["do sklepu", "w sklepie", "na sklepie"]], ["Я на балконе. Jestem ...", ["na balkonie", "na balkon", "do balkonu"]], ["Какое слово «он»?", ["ręcznik", "lodówka", "okno"]], ["Какое слово «она»?", ["ściana", "balkon", "mieszkanie"]]], "q2": [["Dobrze pracuję w ... (zespół)", ["zespole", "zespołe", "zespołie"]], ["Podpis jest na ... (umowa)", ["umowie", "umowe", "umowu"]], ["Dzwonię w ... pracy. (sprawa)", ["sprawie", "sprawe", "sprawu"]], ["Przeczytałem o tym w ... (oferta)", ["ofercie", "oferte", "ofertie"]], ["Mieszkam w ... (Polska)", ["Polsce", "Polście", "Polske"]], ["Pieniądze są w ... (kasa)", ["kasie", "kase", "kasu"]], ["Byliśmy w ... (teatr)", ["teatrze", "teatre", "teatrie"]], ["Kot leży na ... (podłoga)", ["podłodze", "podłogie", "podłoge"]], ["Na что меняется k в слове apteka?", ["ce", "cie", "kie"]], ["Pracowałem w ... (firma)", ["firmie", "firme", "firmu"]]], "q3": [["Wszystko jest w ... (porządek)", ["porządku", "porządce", "porządkie"]], ["Pracuję w ... (bank)", ["banku", "bance", "bankie"]], ["Byłem w ... (apteka)", ["aptece", "apteku", "apteke"]], ["Czekam na ... (przystanek)", ["przystanku", "przystance", "przystanekie"]], ["Siedzę w ... (pociąg)", ["pociągu", "pociądze", "pociągie"]], ["Ręczniki są w ... (łazienka)", ["łazience", "łazienku", "łazienkie"]], ["Kawa jest w ... (termos)", ["termosie", "termosu", "termose"]], ["Mieszkam w ... (blok)", ["bloku", "bloce", "blokie"]], ["Klucze są w ... (torba)", ["torbie", "torbu", "torbe"]], ["Pieniądze ___ w portfelu. (деньги в кошельке)", ["są", "jest", "jestem"]]], "q4": [["Jestem w ... (praca)", ["pracy", "prace", "praci"]], ["Czekam na ... (stacja)", ["stacji", "stacje", "stacie"]], ["W tej ... nie mogę. (chwila)", ["chwili", "chwile", "chwily"]], ["Mieszkam w ... (okolica)", ["okolicy", "okolice", "okolici"]], ["Mama jest w ... (kuchnia)", ["kuchni", "kuchnie", "kuchny"]], ["Dzieci są w ... (szkoła)", ["szkole", "szkoły", "szkoli"]], ["Pieniądze są w ... (bank)", ["banku", "bance", "banky"]], ["Jestem w trudnej ... (sytuacja)", ["sytuacji", "sytuacje", "sytuacie"]], ["Leki ___ w szufladzie. (лекарства)", ["są", "jest", "jesteś"]], ["Byliśmy na ... (plaża)", ["plaży", "plaże", "plażi"]]], "d1": [["Gdzie jest mieszkanie?", ["na drugim piętrze", "na pierwszym piętrze", "na trzecim piętrze"]], ["Co stoi w pokoju?", ["kanapa", "lodówka", "pralka"]], ["Kiedy Adam chce obejrzeć mieszkanie?", ["jutro po pracy", "jutro rano", "dzisiaj po pracy"]]], "d2": [["Gdzie Adam pracował wcześniej?", ["w firmie transportowej", "w banku", "w szkole"]], ["Którą zmianę woli Adam?", ["dzienną", "nocną", "wszystko jedno"]], ["Co jest w umowie?", ["okres próbny", "urlop", "premia"]]], "d3": [["Gdzie jest bank?", ["na rynku", "w parku", "przy dworcu"]], ["Jak daleko jest rynek?", ["pięć minut pieszo", "piętnaście minut pieszo", "pięć minut autobusem"]], ["Co jest w parku?", ["kawiarnia", "bank", "kiosk"]]], "d4": [["Gdzie mieszka Ola?", ["w okolicy", "w centrum", "za miastem"]], ["Co poleca Ola?", ["sernik", "kawę", "kolację"]], ["Gdzie Adam ma jutro rozmowę?", ["w restauracji", "w kawiarni", "w przychodni"]]]};</script>
+<script>
+(function(){
+  const D = window.DICT || {};
+  // [пул, сколько в часть А, сколько в часть Б]
+  const E = it => !it.r.includes("-u"), U = it => it.r.includes("-u");
+  const cfg = {dict1: [["g3_l0", 3, 0], ["g3_l0b", 3, 0]], dict2: [["g3_l1", 5, 3, E]], dict3: [["g3_l3", 4, 2], ["g3_l1", 2, 1, U]], dict4: [["g3_l2", 4, 2], ["g3_l3", 2, 1]]};
+  const norm = t => t.toLowerCase().replace(/[.,!?;:«»"()\-]/g, " ").replace(/\s+/g, " ").trim();
+  const plain = t => norm(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
+  const esc = t => { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
+  const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pre = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return i; };
+  // нужная форма = слово фразы с самым длинным общим началом
+  const target = it => it.s.split(" ").map(norm).sort((x, y) => pre(y, it.w.toLowerCase()) - pre(x, it.w.toLowerCase()))[0];
+  const last = {};
+  function pick(id, pool, n, f){
+    const key = id + pool, prev = last[key] || [], arr = mix((D[pool] || []).filter(f || (() => true)));
+    arr.sort((a, b) => prev.includes(a.s) - prev.includes(b.s));
+    const out = arr.slice(0, n); last[key] = out.map(x => x.s); return out;
+  }
+  const ALMOST = '<span class="bad2">Почти: проверь польские буквы (ą, ę, ł, ó, ś, ż...).</span> ';
+  function item(it, k, mode){
+    const d = document.createElement("div"), form = it.t ? norm(it.w) : target(it); d.className = "item";
+    const audio = '<button class="play" title="Слушать">▶</button><button class="slow">медленно</button>';
+    if (mode === "A") {
+      const gap = it.s.split(" ").map(w => norm(w) === form ? "______" + (/[.,!?]$/.test(w) ? " ." : "") : esc(w)).join(" ");
+      d.innerHTML = "<p>" + (k + 1) + '. <span class="pl">' + gap + "</span> (" + esc(it.t || it.w + (it.ru ? ", " + it.ru : "")) + ")</p>";
+    } else d.innerHTML = "<p>" + (k + 1) + ". " + audio + "</p>";
+    d.innerHTML += '<p><input type="text" autocomplete="off" spellcheck="false" placeholder="' + (it.t ? "w, na, o, po или przy" : mode === "A" ? "слово в нужной форме" : "запиши фразу, как слышишь") +
+      '"> <button class="chk">Проверить</button></p><p class="res"></p>';
+    const a = new Audio(it.a), inp = d.querySelector("input"), res = d.querySelector(".res");
+    const wire = () => {
+      const go = r => () => { a.playbackRate = r; a.currentTime = 0; a.play(); };
+      d.querySelector(".play").onclick = go(1); d.querySelector(".slow").onclick = go(0.75);
+    };
+    if (mode === "B") wire();
+    const check = () => {
+      if (!norm(inp.value)) { res.textContent = "Сначала напиши ответ."; return; }
+      if (mode === "A") {
+        const u = norm(inp.value).split(" ").pop();
+        res.innerHTML = audio + (u === form ? '<span class="good">✓ Верно.</span> ' : plain(u) === plain(form) ? ALMOST : '<span class="bad2">Не так.</span> ') +
+          '<span class="pl">' + esc(it.s) + "</span> " + esc(it.w) + ": " + esc(it.r);
+        wire(); return;
+      }
+      const u = norm(inp.value).split(" ");
+      const marked = it.s.split(" ").map((w, i) => norm(w) === (u[i] || "") ? esc(w) : '<span class="bad2"><u>' + esc(w) + "</u></span>").join(" ");
+      if (norm(inp.value) === norm(it.s)) res.innerHTML = '<span class="good">✓ Верно.</span> ' + esc(it.w) + ": " + esc(it.r);
+      else res.innerHTML = (plain(inp.value) === plain(it.s) ? ALMOST : "") + 'Правильно: <span class="pl">' + marked + "</span> " + esc(it.w) + ": " + esc(it.r);
+    };
+    d.querySelector(".chk").onclick = check;
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+    return d;
+  }
+  function render(id){
+    const A = document.querySelector("#" + id + " .partA"), B = document.querySelector("#" + id + " .partB"); if (!A || !B) return;
+    let la = [], lb = [];
+    cfg[id].forEach(([pool, na, nb, f]) => { const p = pick(id, pool, na + nb, f); la = la.concat(p.slice(0, na)); lb = lb.concat(p.slice(na)); });
+    A.replaceChildren(...mix(la).map((it, k) => item(it, k, "A")));
+    B.replaceChildren(...mix(lb).map((it, k) => item(it, k, "B")));
+  }
+  document.querySelectorAll(".sample").forEach(d => {
+    const t = D[d.dataset.text], box = d.querySelector(".reveal"), b = d.querySelector(".show"), label = b && b.textContent;
+    const a = t && new Audio(t.a), go = r => () => { if (!a.paused) { a.pause(); return; } a.playbackRate = r; if (a.ended) a.currentTime = 0; a.play(); };
+    if (t) { d.querySelector(".play").onclick = go(1); d.querySelector(".slow").onclick = go(0.75); const x = d.querySelector(".text"); if (x) x.textContent = t.s; }
+    if (b) b.onclick = () => { const on = box.classList.toggle("on"); b.textContent = on ? "Спрятать" : label; };
+  });
+  function quiz(el){
+    const qs = (window.QUIZ || {})[el.dataset.quiz] || [], sum = document.createElement("p"); let ok = 0, done = 0;
+    el.replaceChildren(...qs.map(([q, opts], k) => {
+      const d = document.createElement("div"), p = document.createElement("p"), o = document.createElement("p");
+      p.textContent = (k + 1) + ". " + q;
+      mix(opts.slice()).forEach(x => {
+        const b = document.createElement("button"); b.className = "opt"; b.textContent = x;
+        b.onclick = () => {
+          if (d.dataset.done) return; d.dataset.done = 1; done++;
+          if (x === opts[0]) ok++; else b.classList.add("no");
+          [...o.children].forEach(c => { if (c.textContent === opts[0]) c.classList.add("yes"); });
+          sum.innerHTML = "<b>Правильно: " + ok + " из " + done + (done === qs.length ? ". Конец теста." : "") + "</b>";
+        };
+        o.appendChild(b);
+      });
+      d.append(p, o); return d;
+    }), sum);
+  }
+  document.querySelectorAll(".quiz").forEach(quiz);
+  document.querySelectorAll(".again").forEach(b => b.onclick = () => quiz(document.querySelector('[data-quiz="' + b.dataset.for + '"]')));
+  Object.keys(cfg).forEach(id => {
+    render(id);
+    const b = document.querySelector("#" + id + " .more"); if (b) b.onclick = () => render(id);
+  });
+})();
+</script>
+</body>
+</html>
